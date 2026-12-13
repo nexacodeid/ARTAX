@@ -8,7 +8,9 @@
 
 Terminal-first security research for authorized bug bounty and penetration testing.
 
-`Evidence-first` · `Scope-locked` · `Human-in-the-loop`
+`Evidence-first` · `Authorized research` · `Human review`
+
+![Version](https://img.shields.io/badge/Version-3.0.0-67E8F9?style=for-the-badge&labelColor=101827)
 
 ![Python](https://img.shields.io/badge/Python-3.x-8B5CF6?style=for-the-badge&logo=python&logoColor=white)
 ![Termux](https://img.shields.io/badge/Termux-Android-18181B?style=for-the-badge&logo=android&logoColor=white)
@@ -25,12 +27,16 @@ Terminal-first security research for authorized bug bounty and penetration testi
 
 **ARTAX**, sebelumnya BugHunter-AI, adalah workspace riset keamanan berbasis AI yang dirancang untuk terminal Android (Termux) dan Linux. Proyek ini menggabungkan analisis berbantuan LLM, pengelolaan bukti, integrasi tool keamanan, dan penyusunan laporan dalam satu antarmuka terminal.
 
-AI berperan sebagai asisten analisis, bukan penyerang otonom. Setiap temuan perlu didukung bukti yang dapat diperiksa, dan setiap pengujian aktif harus mengikuti izin pemilik aset serta ketentuan program yang berlaku.
+AI berperan sebagai asisten analisis. Kode juga memiliki integrasi function calling dan eksekusi lokal; operator bertanggung jawab atas peninjauan dan izin setiap tindakan. Setiap temuan perlu didukung bukti yang dapat diperiksa, dan setiap pengujian aktif harus mengikuti izin pemilik aset serta ketentuan program yang berlaku.
 
 <div align="center">
 <img src="./assets/artax-terminal.svg" width="100%" alt="Ilustrasi animasi antarmuka terminal ARTAX" />
 <br />
 <sub>Animated interface concept · Bukan rekaman hasil pengujian aktual.</sub>
+</div>
+
+<div align="center">
+<img src="./assets/artax-principles.svg" width="100%" alt="Evidence, analysis and human review" />
 </div>
 
 ## Features
@@ -54,7 +60,7 @@ AI berperan sebagai asisten analisis, bukan penyerang otonom. Setiap temuan perl
 | :--- | :--- |
 | Runtime | Python 3 |
 | Platform | Termux / Linux |
-| Interface | Terminal UI dengan Rich dan prompt_toolkit |
+| Interface | Terminal UI dengan Rich, prompt_toolkit, matrix rain dan efek status |
 | AI integration | Provider LLM yang kompatibel dengan OpenAI API |
 | Configuration | `.env` |
 | Entry point | `bughunter_ai.py` |
@@ -62,7 +68,7 @@ AI berperan sebagai asisten analisis, bukan penyerang otonom. Setiap temuan perl
 
 Dependensi Python yang disebutkan dalam dokumentasi proyek: `requests`, `python-dotenv`, `prompt_toolkit`, `rich`, dan `dnspython`.
 
-> Nama ARTAX digunakan sebagai identitas visual proyek. Nama repository dan entry point tetap mengikuti struktur proyek sebelumnya.
+> Nama ARTAX digunakan sebagai identitas visual README. Kode v3.0.0 masih menggunakan wordmark BUGHUNTER; nama repository dan entry point dipertahankan sesuai README awal. Semua animasi adalah ilustrasi, bukan data live.
 
 ## Configuration
 
@@ -109,7 +115,7 @@ flowchart TD
 | **Noise governor** | Membatasi laju request untuk mengurangi gangguan terhadap layanan. |
 | **Human verification** | Memerlukan peninjauan manusia sebelum menyatakan temuan valid. |
 
-Kontrol ini adalah tujuan desain berdasarkan dokumentasi proyek, bukan jaminan bahwa seluruh mekanisme telah diaudit atau terbukti efektif.
+Kontrol ini merupakan tujuan desain, bukan jaminan keamanan. Berdasarkan pembacaan kode v3.0.0, konfirmasi tool bersifat opsional dan tidak aktif secara default. Scope internal bukan sandbox menyeluruh. Label verified pada parser tidak membuktikan dampak atau validitas kerentanan secara otomatis; seluruh temuan harus ditinjau manual. Kode sumber belum diuji secara dinamis.
 
 ## Responsible use
 
@@ -139,8 +145,6 @@ Pengembangan tool, kustomisasi workspace, serta jasa penetration testing berdasa
 <div align="center">
 <img src="./assets/artax-divider.svg" width="100%" alt="" />
 
-**ARTAX // EVIDENCE OVER ASSUMPTIONS**
-
-Built by **xyraacode** · Designed for responsible security research
+<img src="./assets/artax-footer.svg" width="100%" alt="ARTAX — Evidence over assumptions, xyraacode" />
 
 </div>
