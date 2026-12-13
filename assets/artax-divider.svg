@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="40" viewBox="0 0 1000 40" role="img" aria-label="Animated ARTAX divider">
+<title>Animated ARTAX divider</title><defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#070a13"/><stop offset=".55" stop-color="#0b1423"/><stop offset="1" stop-color="#1b1030"/></linearGradient>
+<linearGradient id="accent"><stop stop-color="#64f8f0"/><stop offset="1" stop-color="#ac85ff"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#56f9ed" stop-opacity="0"/><stop offset=".5" stop-color="#56f9ed" stop-opacity=".8"/><stop offset="1" stop-color="#56f9ed" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#2dd4bf" stop-opacity=".16"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#8ec4e9" stroke-opacity=".075"/></pattern>
+<clipPath id="edge"><rect width="1000" height="40" rx="18"/></clipPath>
+</defs><g clip-path="url(#edge)"><rect width="1000" height="40" fill="url(#bg)"/><rect width="1000" height="40" fill="url(#grid)"/><path d="M28 20H972" stroke="#35485f"/><path d="M28 20H972" stroke="url(#beam)" stroke-width="2" stroke-dasharray="140 804"><animate attributeName="stroke-dashoffset" from="944" to="0" dur="7s" repeatCount="indefinite"/></path><path d="M500 10L510 20L500 30L490 20Z" fill="#15243a" stroke="#67e8f9"/><circle cx="500" cy="20" r="2" fill="#b6fff7"/></g><rect x=".75" y=".75" width="998.5" height="38.5" rx="18" fill="none" stroke="#40516a" stroke-width="1.5"/></svg>
