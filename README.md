@@ -1,125 +1,146 @@
 <div align="center">
 
-# BugHunter-AI
+<img src="./assets/artax-banner.svg" width="100%" alt="ARTAX — AI Security Research Agent" />
 
-**Agen AI untuk bug bounty dan pentest berbasis terminal, dibuat untuk Termux & Linux.**
+# ARTAX
 
-Verified-only · Scope-locked · Human-in-the-loop
+**AI-ASSISTED SECURITY RESEARCH WORKSPACE**
 
-[🇮🇩 Bahasa Indonesia](README.md) · [🇬🇧 English](README.en.md)
+Terminal-first security research for authorized bug bounty and penetration testing.
+
+`Evidence-first` · `Scope-locked` · `Human-in-the-loop`
+
+![Python](https://img.shields.io/badge/Python-3.x-8B5CF6?style=for-the-badge&logo=python&logoColor=white)
+![Termux](https://img.shields.io/badge/Termux-Android-18181B?style=for-the-badge&logo=android&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-Supported-18181B?style=for-the-badge&logo=linux&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-8B5CF6?style=for-the-badge)
+
+[Overview](#overview) · [Features](#features) · [Configuration](#configuration) · [Security](#security-architecture) · [Contact](#contact)
+
+<img src="./assets/artax-divider.svg" width="100%" alt="" />
 
 </div>
 
----
+## Overview
 
-## Peringatan Penggunaan
+**ARTAX**, sebelumnya BugHunter-AI, adalah workspace riset keamanan berbasis AI yang dirancang untuk terminal Android (Termux) dan Linux. Proyek ini menggabungkan analisis berbantuan LLM, pengelolaan bukti, integrasi tool keamanan, dan penyusunan laporan dalam satu antarmuka terminal.
 
-BugHunter-AI dibuat untuk pengujian keamanan yang **sah dan berizin**: program bug bounty resmi (HackerOne, Bugcrowd, Intigriti, YesWeHack, Immunefi, dll), atau aset milik sendiri dengan izin tertulis.
+AI berperan sebagai asisten analisis, bukan penyerang otonom. Setiap temuan perlu didukung bukti yang dapat diperiksa, dan setiap pengujian aktif harus mengikuti izin pemilik aset serta ketentuan program yang berlaku.
 
-Tool ini **tidak boleh** dipakai untuk menyerang target tanpa izin. Segala konsekuensi hukum dari penyalahgunaan adalah tanggung jawab penuh pengguna, bukan pembuat tool ini.
+<div align="center">
+<img src="./assets/artax-terminal.svg" width="100%" alt="Ilustrasi animasi antarmuka terminal ARTAX" />
+<br />
+<sub>Animated interface concept · Bukan rekaman hasil pengujian aktual.</sub>
+</div>
 
-## Apa Ini?
+## Features
 
-BugHunter-AI adalah agen AI yang berjalan di terminal (Termux/Linux), menggabungkan:
+| Module | Description |
+| :--- | :--- |
+| **Research workspace** | Pengelolaan ruang lingkup dan data riset keamanan. |
+| **AI analysis** | Analisis data, penyusunan hipotesis, dan peninjauan bukti. |
+| **Evidence handling** | Pemisahan temuan berbasis output tool dari hipotesis AI. |
+| **Security tooling** | Integrasi tool keamanan untuk lingkungan dan aset yang berizin. |
+| **Developer workspace** | Editor kode bawaan untuk kebutuhan pengembangan. |
+| **Bounty intelligence** | Informasi program bug bounty dan pool bounty dari sumber yang tersedia. |
+| **Reporting** | Ekspor laporan TXT/JSON dan audit trail aktivitas. |
+| **Access controls** | Identitas owner dan PIN opsional, pembatasan scope, serta pengendalian request. |
 
-- **Tool recon dan scan yang sudah teruji** (subfinder, dnsx, httpx, nmap, nuclei, nikto, gobuster, sqlmap, whois)
-- **Agen AI dengan function-calling** yang memilih dan menjalankan tool sesuai konteks percakapan
-- **Mode verified-only**: setiap temuan wajib berasal dari parser tool asli, AI tidak pernah diizinkan mengarang data
-- **Editor kode bawaan (IDE mini)** untuk menulis dan langsung menjalankan script
-- **Pencarian program bug bounty aktif** beserta total pool bounty-nya (sumber: Immunefi)
+<img src="./assets/artax-divider.svg" width="100%" alt="" />
 
-Filosofi utamanya: AI berperan sebagai *orkestrator dan analis*, bukan *penyerang otonom*. Setiap aksi yang berdampak nyata ke target tetap melalui tool yang sudah dibatasi (bounded), bukan keputusan bebas AI yang tidak bisa diaudit.
+## Project environment
 
-## Fitur
+| Component | Environment |
+| :--- | :--- |
+| Runtime | Python 3 |
+| Platform | Termux / Linux |
+| Interface | Terminal UI dengan Rich dan prompt_toolkit |
+| AI integration | Provider LLM yang kompatibel dengan OpenAI API |
+| Configuration | `.env` |
+| Entry point | `bughunter_ai.py` |
+| Repository | [xyraacode/bughunter-ai](https://github.com/xyraacode/bughunter-ai) |
 
-| Kategori | Fitur |
-|---|---|
-| Recon | subfinder, dnsx, httpx, whois |
-| Scan | nmap, nuclei, nikto, gobuster, sqlmap (safe mode) |
-| Deteksi khusus | subdomain takeover, exposed sensitive file (.env, .git, kredensial) |
-| AI | chat bebas dengan tool-calling, mode analis (`/analyze`), retest otomatis |
-| Developer | editor kode bawaan (`/ide`), eksekusi script on-demand |
-| Intel | pencarian program bug bounty aktif & total bounty (`/bounty`) |
-| Keamanan internal | noise governor (pacing request), untrusted-output boundary, scope gate, PIN owner opsional |
-| Laporan | export `.txt` dan `.json`, audit trail lengkap tiap command yang dijalankan |
+Dependensi Python yang disebutkan dalam dokumentasi proyek: `requests`, `python-dotenv`, `prompt_toolkit`, `rich`, dan `dnspython`.
 
-## Instalasi (Termux)
+> Nama ARTAX digunakan sebagai identitas visual proyek. Nama repository dan entry point tetap mengikuti struktur proyek sebelumnya.
 
-```bash
-pkg update && pkg upgrade -y
-pkg install -y python git
-git clone https://github.com/xyraacode/bughunter-ai.git
-cd bughunter-ai
-python bughunter_ai.py
+## Configuration
+
+Simpan konfigurasi lokal dalam `.env`. Jangan commit API key, PIN, bukti sensitif, atau data pelanggan ke repository publik.
+
+| Variable | Purpose |
+| :--- | :--- |
+| `OPENAI_API_KEY` | Kunci API provider LLM. |
+| `OPENAI_MODEL` | Model yang digunakan oleh aplikasi. |
+| `OPENAI_BASE_URL` | Endpoint provider yang kompatibel. |
+| `REPORTS_DIR` | Direktori laporan lokal. |
+| `OWNER_NAME` / `OWNER_PIN` | Identitas dan PIN akses opsional. |
+| `NOISE_PROFILE` | Pengaturan pacing request sesuai izin dan batas program. |
+
+### Workspace commands
+
+| Command | Function |
+| :--- | :--- |
+| `/help` | Menampilkan bantuan aplikasi. |
+| `/findings [severity]` | Meninjau daftar temuan. |
+| `/bounty [keyword]` | Menelusuri informasi program bug bounty. |
+| `/ide` | Membuka editor kode bawaan. |
+| `/model list` | Meninjau pilihan model AI. |
+
+## Security architecture
+
+```mermaid
+flowchart TD
+    A[Human authorization] --> B[Scope and policy review]
+    B --> C[Authorized evidence collection]
+    C --> D[Evidence parsing]
+    D --> E[AI-assisted analysis]
+    E --> F[Human verification]
+    F --> G[Responsible reporting]
+    classDef violet fill:#23183e,stroke:#a78bfa,color:#ffffff;
+    class A,B,C,D,E,F,G violet;
 ```
 
-Semua library Python yang dibutuhkan (`requests`, `python-dotenv`, `prompt_toolkit`, `rich`, `dnspython`) terpasang otomatis saat pertama kali dijalankan.
+| Principle | Intended safeguard |
+| :--- | :--- |
+| **Scope gate** | Membatasi aktivitas pada aset yang diotorisasi. |
+| **Verified-only** | Memisahkan output berbasis bukti dari hipotesis model. |
+| **Untrusted-output boundary** | Memperlakukan output eksternal sebagai data tidak tepercaya. |
+| **Noise governor** | Membatasi laju request untuk mengurangi gangguan terhadap layanan. |
+| **Human verification** | Memerlukan peninjauan manusia sebelum menyatakan temuan valid. |
 
-## Konfigurasi
+Kontrol ini adalah tujuan desain berdasarkan dokumentasi proyek, bukan jaminan bahwa seluruh mekanisme telah diaudit atau terbukti efektif.
 
-File `.env` dibuat otomatis saat pertama kali dijalankan. Isi sesuai kebutuhan:
+## Responsible use
 
-```env
-OPENAI_API_KEY=
-OPENAI_MODEL=gpt-4o
-OPENAI_BASE_URL=
-TOOL_TIMEOUT=600
-MAX_AGENT_ITERATIONS=12
-REPORTS_DIR=./reports
-AUTO_INSTALL_TOOLS=1
-OWNER_NAME=
-OWNER_PIN=
-NOISE_PROFILE=balanced
-```
+> [!IMPORTANT]
+> ARTAX hanya ditujukan untuk pengujian keamanan yang sah dan berizin. Scope internal aplikasi tidak menggantikan izin tertulis atau kebijakan resmi program bug bounty.
 
-| Variabel | Keterangan |
-|---|---|
-| `OPENAI_API_KEY` | Kunci API untuk provider LLM yang kompatibel OpenAI (OpenAI, Groq, dll) |
-| `OPENAI_MODEL` | Nama model, harus mendukung function calling |
-| `OPENAI_BASE_URL` | Endpoint provider, kosongkan untuk OpenAI resmi |
-| `AUTO_INSTALL_TOOLS` | `1` untuk memasang tool pentest otomatis saat dibutuhkan |
-| `OWNER_NAME` / `OWNER_PIN` | Identitas dan PIN akses opsional |
-| `NOISE_PROFILE` | `off`, `quiet`, `balanced`, atau `aggressive`, mengatur kecepatan request ke target |
+- Patuhi ruang lingkup, batas request, metode yang diperbolehkan, serta aturan disclosure program.
+- Hindari akses atau pengumpulan data pihak lain yang tidak diperlukan.
+- Perlakukan temuan AI sebagai hipotesis sampai didukung bukti dan ditinjau manusia.
+- Laporkan kerentanan melalui jalur resmi dan lindungi informasi sensitif.
 
-## Perintah Utama
+<img src="./assets/artax-divider.svg" width="100%" alt="" />
 
-```
-/scope add <target>     otorisasi target sebelum scan apa pun
-/auto <target>          pipeline penuh: recon, takeover/exposure check, scan, hunt, report
-/recon <target>         subfinder + whois
-/hunt <target>          nuclei + nikto
-/findings [severity]    tabel temuan, bisa difilter
-/analyze <target>       AI membaca raw data dan menulis hipotesis (belum terverifikasi)
-/retest <no>            jalankan ulang satu temuan, cek masih reproducible atau sudah fixed
-/bounty [keyword]       cari program bug bounty aktif & total bounty-nya
-/ide                    editor kode bawaan
-/model list             lihat dan ganti model AI, tersimpan permanen ke .env
-```
+## Contact
 
-Ketik `/help` di dalam aplikasi untuk daftar lengkap.
+Pengembangan tool, kustomisasi workspace, serta jasa penetration testing berdasarkan kontrak dan izin tertulis.
 
-## Arsitektur Keamanan
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-Contact-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/6281221523195)
+[![GitHub](https://img.shields.io/badge/GitHub-xyraacode-18181B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/xyraacode)
 
-- **Scope gate**: tool manapun menolak berjalan di luar target yang sudah diotorisasi lewat `/scope add`
-- **Verified-only**: temuan selalu berasal dari parser deterministik, bukan dari AI
-- **Untrusted-output boundary**: output mentah dari target dibungkus penanda khusus agar tidak disalahartikan AI sebagai instruksi
-- **Noise governor**: membatasi kecepatan request per host, mengurangi risiko dianggap serangan DoS
-- **Retest loop**: memverifikasi ulang temuan sebelum dilaporkan, mengurangi false positive
+## Credits & license
 
-Beberapa konsep di atas terinspirasi dari arsitektur proyek open-source [ARTEX](https://github.com/BaaRai/ARTEX) (AGPL-3.0), diimplementasikan ulang sebagai kode original dalam bahasa Python.
+- **Author:** [xyraacode](https://github.com/xyraacode)
+- **Architecture inspiration:** [ARTEX](https://github.com/BaaRai/ARTEX), yang disebut dalam dokumentasi awal sebagai proyek AGPL-3.0. ARTAX dideskripsikan sebagai implementasi ulang Python; kompatibilitas lisensi tetap perlu dipastikan jika terdapat kode yang diadaptasi.
+- **License:** MIT, sesuai dokumentasi awal. Lihat [LICENSE](LICENSE).
 
-## Jasa Profesional
+<div align="center">
+<img src="./assets/artax-divider.svg" width="100%" alt="" />
 
-Butuh bantuan membangun tool serupa, kustomisasi BugHunter-AI, atau jasa penetration testing dengan kontrak dan izin resmi?
+**ARTAX // EVIDENCE OVER ASSUMPTIONS**
 
-**WhatsApp:** [+62 812-2152-3195](https://wa.me/6281221523195)
+Built by **xyraacode** · Designed for responsible security research
 
-Semua layanan pentest dikerjakan hanya dengan kontrak dan izin tertulis dari pemilik aset.
-
-## Lisensi
-
-MIT License. Lihat berkas [LICENSE](LICENSE).
-
-## Kredit
-
-Dibuat oleh **xyraacode**.
+</div>
